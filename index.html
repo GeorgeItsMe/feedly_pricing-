@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Фидли — калькулятор стоимости подписки</title>
+	<meta name="description" content="Соберите тариф Фидли под свою сеть филиалов: выберите источники отзывов и модули — стоимость пересчитается автоматически." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+	<!-- ───────────────── Header ───────────────── -->
+	<header class="header">
+		<div class="container header__inner">
+			<a href="#" class="logo">
+				<img class="logo__mark" src="assets/logo.png" alt="Фидли" />
+				<span class="logo__text">Фидли</span>
+			</a>
+			<nav class="nav">
+				<a href="#calculator">Калькулятор</a>
+				<a href="#modules-info">Возможности</a>
+				<a href="#faq">Вопросы</a>
+			</nav>
+			<a href="#cta" class="btn btn--primary btn--sm">Получить демо</a>
+		</div>
+	</header>
+
+	<main>
+		<!-- ───────────────── Hero ───────────────── -->
+		<section class="hero">
+			<div class="container">
+				<p class="eyebrow">Тарифы</p>
+				<h1 class="hero__title">Калькулятор стоимости&nbsp;Фидли</h1>
+				<p class="hero__lead">
+					Соберите тариф под свою сеть филиалов. Платите только за нужные
+					источники отзывов и модули — без скрытых платежей.
+				</p>
+				<div class="hero__trust">
+					<div class="trust">
+						<span class="trust__num">от 600 ₽</span>
+						<span class="trust__label">за филиал в месяц</span>
+					</div>
+					<div class="trust">
+						<span class="trust__num">9</span>
+						<span class="trust__label">источников отзывов</span>
+					</div>
+					<div class="trust">
+						<span class="trust__num">5 минут</span>
+						<span class="trust__label">на подключение</span>
+					</div>
+					<div class="trust">
+						<span class="trust__num">до −50%</span>
+						<span class="trust__label">скидка за объём</span>
+					</div>
+				</div>
+				<div class="hero__preview">
+					<img src="assets/hero-preview.png" alt="ИИ-анализ отзыва в интерфейсе Фидли" />
+					<div class="hero__preview-tag">
+						<span class="hero__preview-dot"></span>
+						ИИ выделяет плюсы и минусы в каждом отзыве
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ───────────────── Presets ───────────────── -->
+		<section class="presets">
+			<div class="container">
+				<h2 class="section__title">Быстрый старт</h2>
+				<p class="section__sub">Выберите готовый сценарий — или соберите тариф вручную ниже.</p>
+				<div class="presets__grid" id="presets"><!-- JS --></div>
+			</div>
+		</section>
+
+		<!-- ───────────────── Calculator ───────────────── -->
+		<section class="calc" id="calculator">
+			<div class="container">
+				<h2 class="section__title">Соберите свой тариф</h2>
+				<p class="section__sub">Меняйте параметры — стоимость пересчитывается мгновенно.</p>
+
+				<div class="calc__grid">
+					<!-- ── Controls ── -->
+					<div class="calc__controls">
+
+						<!-- Branches -->
+						<div class="control">
+							<div class="control__head">
+								<h3 class="control__title">Количество филиалов</h3>
+								<div class="control__value">
+									<input type="number" id="branchesInput" min="1" max="500" value="10" />
+									<span>точек</span>
+								</div>
+							</div>
+							<input type="range" id="branchesRange" min="1" max="500" value="10" class="range" />
+							<div class="chips" id="branchChips">
+								<button class="chip" data-branches="5">5</button>
+								<button class="chip" data-branches="25">25</button>
+								<button class="chip" data-branches="75">75</button>
+								<button class="chip" data-branches="150">150</button>
+								<button class="chip" data-branches="300">300</button>
+							</div>
+							<div class="volume-hint" id="volumeHint"><!-- JS --></div>
+						</div>
+
+						<!-- Review volume -->
+						<div class="control">
+							<div class="control__head">
+								<h3 class="control__title">Объём отзывов</h3>
+								<span class="control__hint">влияет на цену за филиал</span>
+							</div>
+							<div class="optcards optcards--4" id="reviewVolume"><!-- JS --></div>
+						</div>
+
+						<!-- Sources -->
+						<div class="control">
+							<div class="control__head">
+								<h3 class="control__title">Источники отзывов</h3>
+								<span class="control__hint">Яндекс Карты и 2ГИС включены в базу</span>
+							</div>
+							<div class="chips chips--wrap" id="sources"><!-- JS --></div>
+						</div>
+
+						<!-- Modules -->
+						<div class="control">
+							<div class="control__head">
+								<h3 class="control__title">Модули</h3>
+								<span class="control__hint">подключайте по мере роста</span>
+							</div>
+							<div class="modulecards" id="modules"><!-- JS --></div>
+						</div>
+
+						<!-- Billing -->
+						<div class="control">
+							<div class="control__head">
+								<h3 class="control__title">Период оплаты</h3>
+							</div>
+							<div class="segmented" id="billing">
+								<button class="segmented__btn is-active" data-billing="monthly">Помесячно</button>
+								<button class="segmented__btn" data-billing="annual">
+									За год <span class="segmented__badge">−15%</span>
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<!-- ── Summary ── -->
+					<aside class="summary" id="summary">
+						<div class="summary__card">
+							<p class="summary__label">Ежемесячная стоимость</p>
+							<div class="summary__price">
+								<span id="priceMonthly">0</span>
+								<span class="summary__cur">₽/мес</span>
+							</div>
+							<div class="summary__perbranch">
+								<span id="pricePerBranch">0 ₽</span> за филиал
+								<span class="summary__discount" id="volumeBadge" hidden></span>
+							</div>
+
+							<div class="summary__divider"></div>
+
+							<ul class="breakdown" id="breakdown"><!-- JS --></ul>
+
+							<div class="summary__divider"></div>
+
+							<div class="summary__row summary__row--setup">
+								<span>Подключение <em>· разово</em></span>
+								<strong id="priceSetup">0 ₽</strong>
+							</div>
+
+							<div class="summary__row">
+								<span>Стоимость за год</span>
+								<strong id="priceYear">0 ₽</strong>
+							</div>
+
+							<div class="summary__first">
+								<div class="summary__first-text">
+									<span class="summary__first-label">Первый платёж</span>
+									<span class="summary__first-note" id="firstNote">подключение + первый месяц</span>
+								</div>
+								<strong id="priceFirst">0 ₽</strong>
+							</div>
+
+							<div class="summary__save" id="annualSave"></div>
+
+							<a href="#cta" class="btn btn--primary btn--block">Оставить заявку</a>
+							<a href="#cta" class="btn btn--ghost btn--block">Получить демо-доступ</a>
+
+							<p class="summary__note">
+								Цены ориентировочные и носят демонстрационный характер.
+								Точный расчёт — после короткого созвона.
+							</p>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</section>
+
+		<!-- ───────────────── Social proof ───────────────── -->
+		<section class="proof">
+			<div class="container">
+				<div class="proof__stats">
+					<div class="proof__item">
+						<span class="proof__num">2 500+</span>
+						<span class="proof__label">точек подключено к Фидли</span>
+					</div>
+					<div class="proof__item">
+						<span class="proof__num">1,2 млн</span>
+						<span class="proof__label">отзывов обрабатываем в месяц</span>
+					</div>
+					<div class="proof__item">
+						<span class="proof__num">+0,6 ★</span>
+						<span class="proof__label">средний рост рейтинга за 3 месяца</span>
+					</div>
+					<div class="proof__item">
+						<span class="proof__num">97%</span>
+						<span class="proof__label">клиентов продлевают подписку</span>
+					</div>
+				</div>
+				<figure class="proof__quote">
+					<div class="proof__quote-mark">“</div>
+					<blockquote>
+						За полгода на Фидли средний рейтинг сети вырос с 4.1 до 4.7,
+						а на ответы уходит в пять раз меньше времени — менеджеры просто
+						проверяют и публикуют то, что предложил ИИ.
+					</blockquote>
+					<figcaption>
+						<img class="proof__avatar" src="assets/avatar-marina.png" alt="Марина Лебедева" />
+						<span class="proof__author">
+							<b>Марина Лебедева</b>
+							<span>руководитель клиентского сервиса, сеть фитнес-клубов</span>
+						</span>
+					</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<!-- ───────────────── Modules explainer ───────────────── -->
+		<section class="modules-info" id="modules-info">
+			<div class="container">
+				<h2 class="section__title">Что входит в модули</h2>
+				<p class="section__sub">Базовый тариф — это уже работающий сервис. Модули усиливают его под ваши задачи.</p>
+				<div class="features" id="featuresGrid"><!-- JS --></div>
+			</div>
+		</section>
+
+		<!-- ───────────────── FAQ ───────────────── -->
+		<section class="faq" id="faq">
+			<div class="container container--narrow">
+				<h2 class="section__title">Частые вопросы</h2>
+				<div class="accordion" id="accordion"><!-- JS --></div>
+			</div>
+		</section>
+
+		<!-- ───────────────── CTA ───────────────── -->
+		<section class="cta" id="cta">
+			<div class="container">
+				<div class="cta__card">
+					<h2 class="cta__title">Посчитаем точную стоимость для вашей сети</h2>
+					<p class="cta__lead">
+						Оставьте контакты — менеджер свяжется, покажет демо и поможет
+						собрать тариф под ваши филиалы и источники.
+					</p>
+					<div class="cta__formwrap" id="ctaForm">
+						<form class="cta__form" onsubmit="return false;">
+							<input type="text" placeholder="Имя" required />
+							<input type="tel" placeholder="Телефон" required />
+							<input type="email" placeholder="Email" required />
+							<button type="submit" class="btn btn--primary">Отправить заявку</button>
+						</form>
+						<p class="cta__note">Нажимая кнопку, вы соглашаетесь с политикой обработки данных.</p>
+					</div>
+					<div class="cta__success" id="ctaSuccess">
+						<div class="cta__success-icon">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+						</div>
+						<h3 class="cta__success-title">Заявка отправлена</h3>
+						<p class="cta__success-text">Менеджер свяжется с вами в течение рабочего дня и поможет собрать тариф под вашу сеть.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ───────────────── Footer ───────────────── -->
+	<footer class="footer">
+		<div class="container footer__inner">
+			<div class="logo">
+				<img class="logo__mark" src="assets/logo.png" alt="Фидли" />
+				<span class="logo__text">Фидли</span>
+			</div>
+			<p class="footer__copy">Аналитика отзывов и управление репутацией · Демо-страница</p>
+		</div>
+	</footer>
+
+	<!-- Липкая мини-плашка с ценой (моб.) -->
+	<div class="pricebar" id="pricebar">
+		<div class="pricebar__info">
+			<span class="pricebar__price"><span id="pbPrice">0</span> ₽ <small>/мес</small></span>
+			<span class="pricebar__sub" id="pbSub"></span>
+		</div>
+		<a href="#cta" class="btn btn--primary btn--sm">Оставить заявку</a>
+	</div>
+
+	<script src="app.js"></script>
+</body>
+</html>
